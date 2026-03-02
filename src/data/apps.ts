@@ -1,4 +1,4 @@
-import mcentersCover from "@/assets/mcenters-cover.jpg";
+import mcentersCover from "@/assets/minecraft-cover.jpg";
 import vitoMp3Mp4Cover from "@/assets/vito-mp3-mp4-cover.jpg";
 
 export interface AppItem {
@@ -23,5 +23,12 @@ export const apps: AppItem[] = [
     description: "Kendi yazdığım bu uygulamayla İnstagram, Tiktok ve Youtube platformlarında 4K'ya kadar ücretsiz, reklamsız, sınırsız ve hızlı bir şekilde video veya şarkı/müzik indirebilirsiniz.",
     image: vitoMp3Mp4Cover,
     downloadUrl: "https://github.com/TURKOMEN637/vitomp3mp4downloader/releases/tag/vitoyoutubedownloader",
+  },
+  {
+    id: "steamtools",
+    title: "Steamtools Full İndir",
+    description: "Tek tıkla Steam kütüphanenize tüm oyunları ücretsiz yükleyin.",
+    image: "",
+    downloadUrl: "#",
   },
 ];

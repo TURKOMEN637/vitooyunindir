@@ -2,7 +2,7 @@ import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useAuth, getAvatarUrl } from "@/hooks/useAuth";
 import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
-import { LogOut, User } from "lucide-react";
+import { LogOut, Settings } from "lucide-react";
 
 const tabs = [
   { label: "Oyunlar", path: "/oyunlar/" },
@@ -12,11 +12,17 @@ const tabs = [
   { label: "Şikayetler", path: "/sikayetler/" },
 ];
 
+const ADMIN_USERNAMES = ["ZwonNmvp77"];
+const DEVELOPER_USERNAMES = ["Vito Oyun İndir"];
+
 export default function Header() {
   const { user, profile, loading, isAdmin, signOut } = useAuth();
   const location = useLocation();
   const navigate = useNavigate();
   const avatarUrl = profile ? getAvatarUrl(profile.avatar_url) : null;
+
+  const isDeveloper = profile ? DEVELOPER_USERNAMES.includes(profile.username) : false;
+  const isAdminUser = profile ? ADMIN_USERNAMES.includes(profile.username) : false;
 
   return (
     <header className="bg-card border-b border-border sticky top-0 z-50">
@@ -38,11 +44,19 @@ export default function Header() {
                   <span className="text-sm text-foreground font-medium hidden sm:inline">
                     {profile?.username}
                   </span>
-                  {isAdmin && (
+                  {isDeveloper && (
+                    <span className="bg-blue-600 text-white text-xs px-2 py-0.5 rounded-full font-medium">
+                      Geliştirici
+                    </span>
+                  )}
+                  {isAdminUser && (
                     <span className="bg-red-600 text-white text-xs px-2 py-0.5 rounded-full font-medium">
                       Admin
                     </span>
                   )}
+                  <Button variant="ghost" size="icon" onClick={() => navigate("/ayarlar/")}>
+                    <Settings className="h-4 w-4" />
+                  </Button>
                   <Button variant="ghost" size="icon" onClick={signOut}>
                     <LogOut className="h-4 w-4" />
                   </Button>

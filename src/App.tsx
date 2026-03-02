@@ -10,6 +10,8 @@ import GameDetail from "./pages/GameDetail";
 import AppDetail from "./pages/AppDetail";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
+import Settings from "./pages/Settings";
+import AccountManage from "./pages/AccountManage";
 import { AuthProvider } from "./hooks/useAuth";
 
 export default function App() {
@@ -29,6 +31,8 @@ export default function App() {
             <Route path="/sikayetler/" element={<Complaints />} />
             <Route path="/giris-yap/" element={<Login />} />
             <Route path="/hesap-olustur/" element={<Register />} />
+            <Route path="/ayarlar/" element={<Settings />} />
+            <Route path="/ayarlar/hesap-sil/:slug/" element={<AccountManage />} />
             {/* Legacy routes */}
             <Route path="/Games" element={<Navigate to="/oyunlar/" replace />} />
             <Route path="/Apps" element={<Navigate to="/uygulamalar/" replace />} />
